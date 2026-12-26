@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14246b">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="description" content="Éclat d’Afrique Pressing à Bafoussam : lavage, repassage, canapés. Commandez sur WhatsApp.">
+<title>Éclat d'Afrique Pressing, Bafoussam</title>
+<!--
+INSTALLATION SUPABASE (SQL Editor). Remplacez VOTRE@EMAIL.COM partout.
+Puis : Authentication > créez votre utilisateur, et DÉSACTIVEZ les inscriptions.
+Ensuite collez l'URL et la clé "anon" dans CONFIG (jamais la clé service_role).
+
+create table site(id int primary key, data jsonb not null);
+alter table site enable row level security;
+create policy lire on site for select using (true);
+create policy admin_site on site for all using (auth.jwt()->>'email'='VOTRE@EMAIL.COM');
+
+insert into storage.buckets(id,name,public) values('photos','photos',true);
+create policy admin_photos on storage.objects for insert with check (bucket_id='photos' and auth.jwt()->>'email'='VOTRE@EMAIL.COM');
+-->
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Figtree:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ndop:#14246b;--ciel:#2458d3;--or:#ffc43d;--fond:#f5f7fd;--carte:#fff;--txt:#10183a;--doux:#515a7d;--trait:#dce2f5;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--fond:#090e24;--carte:#141b3c;--txt:#eef1ff;--doux:#b4bcde;--ciel:#8fb0ff;--trait:#2a356a;color-scheme:dark}}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:12px}
+body{font:16px/1.6 Figtree,system-ui,sans-serif;background:var(--fond);color:var(--txt);padding-bottom:150px}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.12;text-wrap:balance}
+h1{font-size:clamp(2.25rem,10vw,4rem);margin-bottom:12px}
+h2{font-size:1.6rem;margin:48px 0 14px}
+h3{font-size:1.15rem}
+main{max-width:960px;margin:auto;padding:0 16px}
+p{margin:8px 0}
+header{background:var(--ndop) repeating-linear-gradient(45deg,transparent 0 22px,#ffffff10 22px 24px);color:#fff;padding:40px 20px 34px;position:relative;overflow:hidden;border-bottom:6px solid var(--or)}
+header>div{max-width:928px;margin:auto;position:relative;z-index:1}
+header p{font-size:1.1rem;max-width:34ch}
+.faits{display:flex;flex-wrap:wrap;gap:6px 18px;list-style:none;padding:0;margin-top:16px;font-weight:700}
+.faits li::before{content:"✓ ";color:var(--or)}
+.bulle{position:absolute;bottom:-30px;width:18px;height:18px;border:2px solid #ffffff60;border-radius:50%;animation:monte 8s linear infinite}
+@keyframes monte{to{transform:translateY(-360px);opacity:0}}
+button,.btn{font:700 1rem Figtree,system-ui,sans-serif;min-height:46px;background:var(--or);color:#10183a;border:0;border-radius:12px;padding:11px 18px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;margin:4px 4px 4px 0}
+header .sec{background:transparent;color:#fff;border:2px solid #fff}
+:focus-visible{outline:3px solid var(--ciel);outline-offset:2px}
+input,textarea,select{font:inherit;width:100%;min-height:46px;padding:10px 12px;margin:5px 0;border-radius:12px;border:1px solid #8893c4;background:var(--carte);color:var(--txt)}
+input[type=checkbox]{min-height:0}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.carte{background:var(--carte);border:1px solid var(--trait);border-radius:16px;overflow:hidden;padding-bottom:10px;text-align:center;display:flex;flex-direction:column;line-height:1.35}
+.carte b{padding:8px 8px 2px}
+.carte button{margin:auto 10px 0}
+.photo{aspect-ratio:4/3;display:grid;place-items:center;font-size:48px;background:#3d7bff1c}
+.photo img{width:100%;height:100%;object-fit:cover}
+.prix{color:var(--ciel);font-weight:700;font-size:1.1rem;padding-bottom:6px}
+.boite,#chat,#panier{background:var(--carte);border:1px solid var(--trait);border-radius:16px;padding:18px}
+.etapes{padding-left:22px}
+.offre{border:2px solid var(--or);margin-top:48px}
+#pubs{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory}
+.pub{flex:0 0 85%;scroll-snap-align:center;border-radius:16px;padding:20px;background:var(--ndop);color:#fff}
+#fil{height:240px;overflow-y:auto}
+.msg{margin:6px 0;padding:8px 12px;border-radius:12px;background:#3d7bff22;width:fit-content;max-width:92%}
+.moi{margin-left:auto;background:#ffc43d44}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--ndop);display:flex;justify-content:space-around;padding:8px 0 calc(8px + env(safe-area-inset-bottom));z-index:5}
+nav a{color:#fff;text-decoration:none;font-size:.8rem;text-align:center;min-width:56px}
+#barre{position:fixed;left:12px;right:12px;bottom:70px;max-width:600px;margin:auto;z-index:6;box-shadow:0 6px 20px #0005}
+#toast{position:fixed;top:12px;left:16px;right:16px;background:var(--ndop);color:#fff;padding:14px;border-radius:12px;z-index:9}
+[hidden]{display:none!important}
+#admin{display:none}
+.lien{background:none;color:var(--doux);text-decoration:underline;font-weight:400;margin-top:40px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Photos */
+header{background:linear-gradient(90deg,#14246bf2,#14246b99),url("photos/accueil.jpg") center/cover,#14246b;padding-block:64px 48px}
+.photo{position:relative;overflow:hidden}
+.photo img{position:absolute;inset:0;transition:transform .6s}
+.carte:hover img{transform:scale(1.08)}
+/* Animations */
+@keyframes entre{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+header h1,header p,header .btn,header ul{animation:entre .7s both}
+header p{animation-delay:.12s}header .btn{animation-delay:.24s}header ul{animation-delay:.36s}
+.carte{animation:entre .5s both;transition:transform .25s,box-shadow .25s}
+.carte:nth-child(2n){animation-delay:.08s}.carte:nth-child(3n){animation-delay:.16s}
+.carte:hover{transform:translateY(-5px);box-shadow:0 12px 26px #14246b2e}
+button,.btn{transition:transform .15s}
+button:active,.btn:active{transform:scale(.95)}
+#barre:not([hidden]),.msg,#toast{animation:entre .35s both}
+.cache{opacity:0;transform:translateY(28px)}
+.vu{opacity:1;transform:none;transition:opacity .6s,transform .6s}
+
+/* Couleurs (pilotées par JavaScript) et ombres décalées */
+header{background:linear-gradient(105deg,var(--ndop) 45%,#0000 140%),url("photos/accueil.jpg") center/cover,var(--ndop)}
+.carte,.boite,#chat,#panier{border:2px solid var(--ndop);box-shadow:6px 6px 0 var(--accent)}
+.carte:hover{box-shadow:10px 10px 0 var(--or)}
+.pub{background:linear-gradient(130deg,var(--ndop),var(--accent))}
+.grille{gap:18px;padding-right:6px}
+button,.btn{box-shadow:3px 4px 0 #0000004d}
+button:active,.btn:active{box-shadow:0 0 0 #0000;transform:translate(3px,4px)}
+.lien{box-shadow:none}
+h2::after{content:"";display:block;width:56px;height:5px;border-radius:5px;margin-top:6px;background:linear-gradient(90deg,var(--accent),var(--or))}
+#themes button{width:46px;border-radius:50%;padding:0;margin-right:12px}
+
+/* Motion design */
+.scene{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;align-items:center}
+.marque{display:flex;align-items:center;gap:12px;margin-bottom:22px;line-height:1.2}
+.marque b{font:800 1.4rem 'Bricolage Grotesque',sans-serif;display:block}.marque small{letter-spacing:.14em;color:var(--or)}
+.logo.petit{width:64px;height:64px;flex:none}
+.trait{stroke-dasharray:1;animation:trace 1.4s .2s ease both}
+@keyframes trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.star{transform-box:fill-box;transform-origin:center;animation:scintille 2.4s ease-in-out infinite}
+@keyframes scintille{50%{transform:scale(.55) rotate(90deg)}}
+header h1,header p,header .btn{animation:none}
+h1 span{display:inline-block;animation:mot .8s cubic-bezier(.2,1.6,.4,1) both;animation-delay:1.5s}
+h1 span:nth-child(2){animation-delay:1.6s}h1 span:nth-child(3){animation-delay:1.7s}h1 span:nth-child(4){animation-delay:1.85s}h1 span:nth-child(5){animation-delay:1.95s}
+h1 .or{color:var(--or)}
+@keyframes mot{from{opacity:0;transform:translateY(60px) rotate(8deg) scale(.7)}}
+.machine{width:min(100%,300px);margin:auto;animation:secoue 1.6s ease-in-out infinite;filter:drop-shadow(10px 12px 0 #0004)}
+@keyframes secoue{25%{transform:rotate(1.2deg)}75%{transform:rotate(-1.2deg)}}
+.tourne{transform-origin:100px 122px;animation:tour 2.2s cubic-bezier(.6,.1,.4,.9) infinite}
+@keyframes tour{to{transform:rotate(360deg)}}
+.ruban{overflow:hidden;background:var(--or);color:#10183a;font-weight:700;white-space:nowrap;transform:rotate(-1.5deg) scale(1.03);padding:10px 0;margin-top:-10px;position:relative;z-index:2}
+.ruban div{display:inline-flex;animation:defile 22s linear infinite}
+@keyframes defile{to{transform:translateX(-50%)}}
+#intro{position:fixed;inset:0;z-index:20;display:grid;place-content:center;justify-items:center;gap:14px;background:var(--ndop);color:#fff;font:800 1.8rem 'Bricolage Grotesque',sans-serif;animation:rideau .7s 1.6s cubic-bezier(.7,0,.3,1) forwards}
+#intro svg{width:150px;height:150px}
+@keyframes rideau{to{transform:translateY(-100%);visibility:hidden}}
+@media(prefers-reduced-motion:reduce){#intro{display:none}}
+
+/* Compteur et animation de chaque article */
+.compteur{display:flex;justify-content:center;align-items:center;gap:6px;margin:auto 8px 4px}
+.compteur button{width:44px;padding:0;margin:0;font-size:1.4rem;flex:none}
+.compteur input{width:48px;text-align:center;padding:4px;margin:0;font-weight:700;appearance:textfield}
+.compteur input::-webkit-inner-spin-button{display:none}
+.carte.choisi{border-color:var(--accent);background:color-mix(in srgb,var(--or) 18%,var(--carte))}
+.choisi input{animation:pop .4s}
+@keyframes pop{50%{transform:scale(1.35)}}
+.ico{display:inline-block;animation:flotte 2.4s ease-in-out infinite}
+.a-pantalon{animation-name:marche}.a-robe,.a-rideaux{animation-name:balance;transform-origin:top}
+.a-chaussures{animation-name:saute}.a-couverture,.a-tapis{animation-name:ondule}
+.a-injecteur,.a-texapon{animation-name:penche}.a-brosse,.a-tetes{animation:tourner 2s linear infinite}
+@keyframes flotte{50%{transform:translateY(-10px)}}
+@keyframes marche{25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
+@keyframes balance{25%{transform:rotate(9deg) skewX(5deg)}75%{transform:rotate(-9deg) skewX(-5deg)}}
+@keyframes saute{30%{transform:translateY(-18px) rotate(-10deg)}50%{transform:scale(1.15,.85)}}
+@keyframes ondule{50%{transform:scale(1.18,.86)}}
+@keyframes penche{50%{transform:rotate(35deg) translateY(-6px)}}
+@keyframes tourner{to{transform:rotate(360deg)}}
+.photo img{animation:zoom 9s ease-in-out infinite alternate}
+@keyframes zoom{to{scale:1.1}}
+.cadeau{background:var(--ndop);color:#fff;border-radius:16px;padding:14px;margin-bottom:14px}
+.jauge{height:14px;background:#ffffff30;border-radius:9px;margin-top:8px;overflow:hidden}
+.jauge i{display:block;height:100%;width:0;border-radius:9px;background:repeating-linear-gradient(45deg,var(--or) 0 10px,var(--accent) 10px 20px);transition:width .6s cubic-bezier(.2,1.4,.4,1)}
+
+#installer{position:fixed;top:10px;left:10px;right:10px;max-width:560px;margin:auto;z-index:12;display:flex;align-items:center;gap:10px;background:var(--carte);color:var(--txt);border:2px solid var(--or);border-radius:16px;padding:10px;box-shadow:0 10px 30px #0006;animation:descend .6s 2.4s cubic-bezier(.2,1.5,.4,1) both;line-height:1.3}
+#installer img{width:44px;height:44px;border-radius:10px}
+#installer span{flex:1}#installer small{display:block}
+#installer button{margin:0}
+#fermer-install{background:none;color:var(--txt);box-shadow:none;padding:0 8px}
+@keyframes descend{from{transform:translateY(-140%);opacity:0}}
+
+/* Confiance, FAQ, pied de page */
+.confiance{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:36px;padding-right:6px}
+.confiance .boite{display:flex;gap:12px;align-items:center}.confiance i{font-size:2rem;font-style:normal}.confiance b,.confiance small{display:block}
+details{background:var(--carte);border:1px solid var(--trait);border-radius:14px;padding:14px;margin-bottom:10px}
+summary{font-weight:700;cursor:pointer}
+footer{background:var(--ndop);color:#fff;text-align:center;padding:32px 16px;margin-top:40px}
+.lavage{position:relative;display:grid}
+.etiquette{position:absolute;right:0;bottom:8px;background:#fff;color:#10183a;font-weight:700;padding:8px 14px;border-radius:12px;box-shadow:4px 5px 0 #0004;animation:flotte 3s ease-in-out infinite}
+.eclat{position:absolute;top:0;right:8%;font-size:2.4rem;color:var(--or);animation:scintille 2s ease-in-out infinite}
+
+/* Grande fenêtre d'installation */
+#installer{top:auto;bottom:80px;flex-wrap:wrap;justify-content:center;text-align:center;padding:20px;animation:monter .6s 2.4s cubic-bezier(.2,1.4,.4,1) both;box-shadow:0 0 0 100vmax #0009}
+#installer img{width:72px;height:72px}
+#installer span{flex:1 0 100%;font-size:1.1rem}
+#btn-install{width:100%;min-height:58px;font-size:1.2rem}
+#fermer-install{position:absolute;top:8px;right:8px}
+@keyframes monter{from{transform:translateY(60px);opacity:0}}
+</style>
+</head>
+<body>
+<div id="intro" onclick="this.remove()"><svg class="logo " viewBox="0 0 120 120" role="img" aria-label="Logo Éclat d'Afrique"><circle cx="60" cy="60" r="56" fill="var(--ndop)" stroke="var(--or)" stroke-width="4"/><path class="trait" pathLength="1" d="M60 52v-7c0-4 9-5 9-12a9 9 0 0 0-18 0M60 52L22 79c-4 3-2 8 3 8h70c5 0 7-5 3-8L60 52" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path class="star" d="M90 22q3 12 15 15q-12 3-15 15q-3-12-15-15q12-3 15-15z" fill="var(--or)"/></svg>Éclat d’Afrique</div>
+<header id="haut"><div class="scene">
+<div>
+<div class="marque"><svg class="logo petit" viewBox="0 0 120 120" role="img" aria-label="Logo Éclat d'Afrique"><circle cx="60" cy="60" r="56" fill="var(--ndop)" stroke="var(--or)" stroke-width="4"/><path class="trait" pathLength="1" d="M60 52v-7c0-4 9-5 9-12a9 9 0 0 0-18 0M60 52L22 79c-4 3-2 8 3 8h70c5 0 7-5 3-8L60 52" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path class="star" d="M90 22q3 12 15 15q-12 3-15 15q-3-12-15-15q12-3 15-15z" fill="var(--or)"/></svg><span><b>Éclat d’Afrique</b><small>PRESSING · BAFOUSSAM</small></span></div>
+<h1><span>Votre</span> <span>linge</span> <span>retrouve</span> <span class="or">son</span> <span class="or">éclat.</span></h1>
+<p>Livré en 72 h maximum, express en 2 h. Au Stade Municipal de Bafoussam.</p>
+<a class="btn" href="#services">Choisir mes articles</a>
+<a class="btn sec" href="https://wa.me/237683674166" target="_blank" rel="noopener">WhatsApp</a>
+</div>
+<div class="lavage"><svg class="machine" viewBox="0 0 200 220" aria-hidden="true"><rect x="12" y="8" width="176" height="204" rx="22" fill="#fff"/><circle cx="40" cy="30" r="7" fill="var(--accent)"/><circle cx="62" cy="30" r="7" fill="var(--or)"/><rect x="118" y="23" width="52" height="14" rx="7" fill="#dce2f5"/><circle cx="100" cy="122" r="72" fill="var(--ndop)" stroke="#c8d0ea" stroke-width="10"/><g class="tourne" font-size="34" text-anchor="middle"><text x="100" y="94">👕</text><text x="132" y="140">👗</text><text x="70" y="142">👖</text><circle cx="138" cy="96" r="9" fill="var(--or)"/><circle cx="64" cy="98" r="7" fill="#fff"/></g><path d="M55 95q14-30 45-33" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".6"/></svg><span class="etiquette">✨ Propre. Frais. Prêt.</span><span class="eclat">✦</span></div>
+</div></header>
+<div class="ruban" aria-hidden="true"><div><span>Pantalon 500 F ✦ Robe 600 F ✦ Rideaux 400 F la paire ✦ Couverture 3000 F ✦ Tapis 5000 F ✦ Amidon gratuit ✦&nbsp;</span><span>Pantalon 500 F ✦ Robe 600 F ✦ Rideaux 400 F la paire ✦ Couverture 3000 F ✦ Tapis 5000 F ✦ Amidon gratuit ✦&nbsp;</span></div></div>
+<main>
+<div class="confiance">
+<div class="boite"><i>🕒</i><span><b>Prêt en 72 h</b><small>Express en 2 h</small></span></div>
+<div class="boite"><i>📍</i><span><b>Bafoussam</b><small>Stade Municipal</small></span></div>
+<div class="boite"><i>✨</i><span><b>Amidon offert</b><small>Avec votre lavage</small></span></div>
+</div>
+<h2 id="services">Nos services</h2>
+  <input id="cherche" placeholder="Rechercher : robe, tapis, rideaux…">
+  <div class="grille" id="liste"></div>
+
+  <h2 id="tarifs">Mon panier</h2>
+  <div class="cadeau"><b id="cadeau-texte"></b><div class="jauge"><i id="cadeau-barre"></i></div></div>
+<div id="panier">Ajoutez des articles depuis la liste.</div>
+  <label><input type="checkbox" id="express" style="width:auto"> Service express 2 h (prix confirmé sur WhatsApp)</label>
+  <button onclick="commander()">Commander sur WhatsApp</button>
+  <h2>Comment ça marche</h2><ol class="etapes boite" style="padding-left:40px">
+<li>Choisissez vos articles et voyez le total.</li><li>Envoyez la commande sur WhatsApp.</li><li>Recevez votre linge en 72 h maximum.</li></ol><section class="boite offre"><h3>Abonnement : 12 000 F par semaine</h3><p>2 passages par semaine. Pour les hôtels : sur devis ou 70 000 F par mois.</p>
+<button onclick="wa('Bonjour, je veux l\'abonnement à 12 000 F par semaine.')">M'abonner</button> <button onclick="wa('Bonjour, je veux un devis hôtel.')">Devis hôtel</button></section><h2>Offres du moment</h2><div id="pubs"></div>
+
+  <h2>Notre matériel pour canapés</h2>
+  <p>Brosse électrique, plusieurs têtes, injecteur-extracteur, Texapon, bicarbonate et STPP.</p>
+  <div class="grille" id="materiel"></div>
+
+  <h2 id="aide">L'équipe vous répond</h2>
+  <div id="chat"><div id="fil"></div>
+    <input id="question" placeholder="Posez votre question"><button onclick="demander()">Envoyer</button>
+  </div>
+
+  <h2>Questions fréquentes</h2><details><summary>Où se trouve le pressing ?</summary><p>Au Stade Municipal de Bafoussam. WhatsApp : 683 674 166.</p></details><details><summary>Quel est le délai ?</summary><p>72 h maximum. Express en 2 h, prix confirmé sur WhatsApp.</p></details><details><summary>Comment commander ?</summary><p>Choisissez vos quantités, puis touchez « Commander ».</p></details><details><summary>Et pour les hôtels ?</summary><p>Sur devis, ou 70 000 F par mois.</p></details>
+<p>Couleur du site :</p><div id="themes"></div>
+<button class="lien" onclick="ouvrirAdmin()">Espace administration</button><section id="admin">
+    <h2>Administration</h2>
+    <p id="mode"></p>
+    <div id="login"><input id="mail" type="email" placeholder="Email"><input id="mdp" type="password" placeholder="Mot de passe"><button onclick="connexion()">Se connecter</button></div>
+    <div id="outils" hidden>
+      <h2>Photos et prix</h2><select id="cible"></select>
+      <input type="file" id="fichier" accept="image/*"><button onclick="envoyerPhoto()">Enregistrer la photo</button>
+      <input id="nprix" type="number" placeholder="Nouveau prix (services)"><button onclick="changerPrix()">Changer le prix</button>
+      <h2>Publicité</h2><input id="ptitre" placeholder="Titre"><textarea id="ptexte" placeholder="Message"></textarea>
+      <button onclick="ajouterPub()">Publier</button> <button onclick="data.pubs.pop();sauver()">Retirer la dernière</button>
+      
+    </div>
+  </section>
+</main>
+<footer><b>Éclat d’Afrique Pressing</b><p>Votre linge mérite le meilleur soin.</p><a class="btn" href="https://wa.me/237683674166" target="_blank" rel="noopener">WhatsApp : 683 674 166</a></footer>
+<div id="toast" role="status" hidden></div>
+<div id="installer" hidden><img src="icon-192.png" alt=""><span><b>Éclat d’Afrique</b><small id="aide-install">Installez l’application</small></span><button id="btn-install">📲 Installer sur mon écran</button><button id="fermer-install" aria-label="Fermer">✕</button></div>
+<button id="barre" hidden onclick="commander()"></button>
+<nav>
+  <a href="#haut">🏠<br>Accueil</a><a href="#services">🧺<br>Services</a><a href="#aide">💬<br>Aide</a><a href="#" onclick="wa('Bonjour Éclat d\'Afrique');return false">📱<br>WhatsApp</a>
+</nav>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const CONFIG={url:'',key:''}; // <-- vos clés Supabase
+const sb=CONFIG.url&&window.supabase?supabase.createClient(CONFIG.url,CONFIG.key):null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+// [id, nom, prix, unité, icône] ; prix 0 = sur devis
+const S=[['piece','Autre pièce',500,'pièce','👕'],['pantalon','Pantalon noir, blanc ou couleur',500,'pièce','👖'],['robe','Robe',600,'pièce','👗'],['couverture','Couverture',3000,'pièce','🛏️'],['tapis','Tapis',5000,'pièce','🧶'],['rideaux','Rideaux',400,'paire','🪟'],['chaussures','Chaussures',500,'pièce','👟'],['canape','Canapé',0,'devis','🛋️'],['hotel','Hôtels (devis ou 70 000 F/mois)',0,'devis','🏨']];
+const M=[['brosse','Brosse électrique','🪥'],['tetes','Têtes de brosse','⚙️'],['injecteur','Injecteur-extracteur','🚿'],['texapon','Texapon','🧴'],['bicar','Bicarbonate','🧂'],['stpp','STPP','🧪']];
+let data={photos:{},prix:{},pubs:[{titre:'Amidon gratuit',texte:'Offert avec votre lavage.'},{titre:'Abonnement à 12 000 F',texte:'2 passages par semaine.'}]};
+const panier={};
+let tt;const dire2=t=>{$('toast').textContent=t;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,3500)};
+const prix=s=>data.prix[s[0]]??s[2];
+const wa=m=>window.open('https://wa.me/237683674166?text='+encodeURIComponent(m),'_blank');
+// Photo de l'administration, sinon photos/nom.jpg, sinon l'icône
+const visuel=(id,ic,nom)=>`<div class="photo"><span class="ico a-${id}">${ic}</span><img src="${esc(data.photos[id]||'photos/'+(id==='bicar'?'bicarbonate':id)+'.jpg')}" alt="${esc(nom)}" loading="lazy" onerror="this.remove()"></div>`;
+
+function afficher(){
+  const q=$('cherche').value.toLowerCase();
+  $('liste').innerHTML=S.filter(s=>s[1].toLowerCase().includes(q)).map(s=>`<div class="carte">${visuel(s[0],s[4],s[1])}<b>${s[1]}</b><div class="prix">${prix(s)?prix(s)+' F / '+s[3]:'Sur devis'}</div>${prix(s)?`<div class="compteur"><button aria-label="Diminuer" onclick="retirer('${s[0]}')">−</button><input id="q-${s[0]}" type="number" min="0" max="99" inputmode="numeric" aria-label="Quantité" value="${panier[s[0]]||0}" onchange="fixer('${s[0]}',this.value)"><button aria-label="Augmenter" onclick="ajouter('${s[0]}');envol(this,'${s[4]}')">+</button></div>`:`<button onclick="ajouter('${s[0]}')">Demander un devis</button>`}</div>`).join('');
+  $('materiel').innerHTML=M.map(m=>`<div class="carte">${visuel(m[0],m[2],m[1])}<b>${m[1]}</b></div>`).join('');
+  $('pubs').innerHTML=data.pubs.map(p=>`<div class="pub"><h2 style="margin:0">${esc(p.titre)}</h2><p>${esc(p.texte)}</p></div>`).join('');
+  $('cible').innerHTML=[...S,...M].map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('');
+  voirPanier();
+}
+function ajouter(id){
+  const s=S.find(x=>x[0]===id);
+  if(!prix(s))return wa('Bonjour, je veux un devis pour : '+s[1]);
+  panier[id]=(panier[id]||0)+1;voirPanier();
+}
+function fixer(id,v){const n=Math.min(99,Math.max(0,Math.floor(+v||0)));if(n)panier[id]=n;else delete panier[id];voirPanier()}
+function retirer(id){if(!panier[id])return;if(!--panier[id])delete panier[id];voirPanier()}
+function lignes(){return Object.entries(panier).map(([id,n])=>{const s=S.find(x=>x[0]===id);return{id,n,nom:s[1],t:n*prix(s)}})}
+function voirPanier(){
+  const l=lignes();
+  $('panier').innerHTML=l.length?l.map(x=>`<p>${x.n} × ${x.nom} : ${x.t} F <button onclick="retirer('${x.id}')">−</button></p>`).join('')+`<h2>Total : ${l.reduce((a,x)=>a+x.t,0)} F</h2>`:'Ajoutez des articles depuis la liste.';
+  barre();
+  S.forEach(s=>{const c=$('q-'+s[0]);if(c){c.value=panier[s[0]]||0;c.closest('.carte').classList.toggle('choisi',!!panier[s[0]])}});
+  jauge(l.reduce((a,x)=>a+x.t,0));
+}
+// OFFRE : changez le seuil et le cadeau ici (SEUIL=0 pour la désactiver)
+const SEUIL=5000,CADEAU='1 pantalon lavé offert';
+let gagne=false;
+function jauge(t){
+  const boite=document.querySelector('.cadeau');boite.hidden=!SEUIL;if(!SEUIL)return;
+  const ok=t>=SEUIL;
+  $('cadeau-texte').textContent=ok?`🎉 Bravo : ${CADEAU} !`:`🎁 Plus que ${SEUIL-t} F pour avoir ${CADEAU}`;
+  $('cadeau-barre').style.width=Math.min(100,t/SEUIL*100)+'%';
+  if(ok){$('barre').textContent+=' 🎁';if(!gagne)['🎉','✨','🎁','✨','🎉','✨'].forEach((e,i)=>setTimeout(()=>envol($('cadeau-texte'),e),i*90))}
+  gagne=ok;
+}
+function envol(depuis,emoji){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches||!depuis.animate)return;
+  const r=depuis.getBoundingClientRect(),e=document.createElement('span');
+  e.textContent=emoji;e.style.cssText=`position:fixed;left:${r.left}px;top:${r.top}px;font-size:30px;z-index:15;pointer-events:none`;
+  document.body.append(e);
+  const dx=innerWidth/2-r.left,dy=innerHeight-120-r.top;
+  e.animate([{transform:'none'},{transform:`translate(${dx/2}px,-90px) scale(1.5) rotate(180deg)`},{transform:`translate(${dx}px,${dy}px) scale(.4) rotate(360deg)`,opacity:.3}],{duration:800,easing:'ease-in-out'}).onfinish=()=>e.remove();
+}
+function barre(){const l=lignes();$('barre').hidden=!l.length;$('barre').textContent=`Commander ${l.reduce((a,x)=>a+x.n,0)} article(s), ${l.reduce((a,x)=>a+x.t,0)} F`}
+function commander(){
+  const l=lignes();if(!l.length)return dire2('Votre panier est vide.');
+  wa('Bonjour, ma commande :\n'+l.map(x=>`${x.n} x ${x.nom} = ${x.t} F`).join('\n')+`\nTotal : ${l.reduce((a,x)=>a+x.t,0)} F`+(SEUIL&&l.reduce((a,x)=>a+x.t,0)>=SEUIL?`\nCadeau : ${CADEAU}`:'')+($('express').checked?'\nEXPRESS 2 h':''));
+}
+
+// Équipe de bots (réponses automatiques)
+const BOTS=[
+ ['💰 Awa, tarifs',/prix|tarif|combien|pantalon|robe|couverture|tapis|rideau|chaussure/,()=>S.filter(prix).map(s=>`${s[1]} : ${prix(s)} F`).join(', ')],
+ ['🛋️ Kamga, canapés',/canap|fauteuil|matelas|brosse/,()=>'Canapé sur devis. Envoyez une photo sur WhatsApp.'],
+ ['🚚 Talla, délais',/d[ée]lai|livr|express|temps|quand/,()=>'72 h maximum. Service express en 2 h.'],
+ ['⭐ Fotso, abonnement',/abonn|semaine|h[ôo]tel|restaurant/,()=>'12 000 F par semaine pour 2 passages. Hôtels : devis ou 70 000 F par mois.'],
+ ['📍 Mireille, accueil',/o[ùu]\b|adresse|situ|contact|num|bonjour|salut/,()=>'Bonjour ! Stade Municipal de Bafoussam, WhatsApp 683 674 166.']
+];
+function dire(t,c=''){const d=document.createElement('div');d.className='msg '+c;d.textContent=t;$('fil').append(d);$('fil').scrollTop=1e6}
+function demander(){
+  const q=$('question').value.trim();if(!q)return;$('question').value='';dire(q,'moi');
+  const r=BOTS.filter(b=>b[1].test(q.toLowerCase()));
+  if(!r.length)return dire('Je ne sais pas répondre. Écrivez-nous sur WhatsApp au 683 674 166.');
+  r.forEach((b,i)=>setTimeout(()=>dire(b[0]+' : '+b[2]()),500*(i+1)));
+}
+
+// Administration
+function ouvrirAdmin(){
+  $('admin').style.display='block';
+  $('mode').textContent=sb?'':'Mode démo : vos changements restent sur ce téléphone.';
+  if(!sb){$('login').hidden=true;$('outils').hidden=false}
+  $('admin').scrollIntoView();
+}
+async function connexion(){
+  const {error}=await sb.auth.signInWithPassword({email:$('mail').value,password:$('mdp').value});
+  if(error)return dire2('Email ou mot de passe incorrect.');
+  $('login').hidden=true;$('outils').hidden=false;
+}
+async function sauver(){
+  afficher();
+  if(sb){const {error}=await sb.from('site').upsert({id:1,data});if(error)dire2('Non enregistré : '+error.message)}
+  else try{localStorage.setItem('eda',JSON.stringify(data))}catch(e){dire2('Mémoire du téléphone pleine.')}
+}
+async function envoyerPhoto(){
+  const f=$('fichier').files[0],id=$('cible').value;if(!f)return dire2('Choisissez une photo.');
+  const img=await createImageBitmap(f),c=document.createElement('canvas'),k=Math.min(1,800/img.width);
+  c.width=img.width*k;c.height=img.height*k;c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+  if(sb){
+    const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.8)),nom=id+'-'+Date.now()+'.jpg';
+    const {error}=await sb.storage.from('photos').upload(nom,blob);
+    if(error)return dire2(error.message);
+    data.photos[id]=sb.storage.from('photos').getPublicUrl(nom).data.publicUrl;
+  }else data.photos[id]=c.toDataURL('image/jpeg',.7);
+  sauver();
+}
+function changerPrix(){const n=+$('nprix').value,s=S.find(x=>x[0]===$('cible').value);if(s&&s[2]&&n>0){data.prix[s[0]]=n;sauver()}}
+function ajouterPub(){if($('ptitre').value){data.pubs.push({titre:$('ptitre').value,texte:$('ptexte').value});sauver()}}
+
+$('cherche').oninput=afficher;
+$('question').onkeydown=e=>{if(e.key==='Enter')demander()};
+for(let i=0;i<10;i++){const b=document.createElement('i');b.className='bulle';b.style.cssText=`left:${i*10+3}%;animation-delay:${i*.7%5}s`;$('haut').append(b)}
+setInterval(()=>{const p=$('pubs');p.scrollTo({left:p.scrollLeft+p.clientWidth>=p.scrollWidth-10?0:p.scrollLeft+p.clientWidth*.85,behavior:'smooth'})},4000);
+(async()=>{
+  try{const d=sb?(await sb.from('site').select('data').eq('id',1).maybeSingle()).data?.data:JSON.parse(localStorage.getItem('eda'));if(d)data={...data,...d}}catch(e){}
+  afficher();
+})();
+dire('📍 Mireille, accueil : Bonjour ! Posez vos questions sur les prix, les canapés, les délais ou l\'abonnement.');
+// Apparition des blocs au défilement
+if('IntersectionObserver' in window){
+  const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vu');obs.unobserve(e.target)}}),{threshold:.1});
+  document.querySelectorAll('main h2,.boite,#chat').forEach(el=>{if(!el.closest('#admin')){el.classList.add('cache');obs.observe(el)}});
+}
+// Couleurs : [principale, accent, boutons, prix clair, prix sombre]
+const THEMES={Lagon:['#0b4f54','#ff6b4a','#ffd166','#b8371c','#ff9a80'],Prune:['#4a1d5f','#e8488a','#ffc94d','#b0185c','#ff8fbc'],Ndop:['#14246b','#2f6bff','#ffc43d','#2458d3','#8fb0ff']};
+const sombre=matchMedia('(prefers-color-scheme:dark)');
+let theme='Lagon';
+try{const t=localStorage.getItem('eda-theme');if(THEMES[t])theme=t}catch(e){}
+function colorer(nom){
+  theme=nom;const [p,a,o,clair,fonce]=THEMES[nom],s=document.documentElement.style;
+  Object.entries({'--ndop':p,'--accent':a,'--or':o,'--ciel':sombre.matches?fonce:clair}).forEach(([k,v])=>s.setProperty(k,v));
+  document.querySelector('meta[name=theme-color]').content=p;
+  try{localStorage.setItem('eda-theme',nom)}catch(e){}
+}
+Object.entries(THEMES).forEach(([nom,c])=>{const b=document.createElement('button');b.style.background=`linear-gradient(135deg,${c[0]} 50%,${c[1]} 50%)`;b.setAttribute('aria-label','Couleur '+nom);b.onclick=()=>colorer(nom);$('themes').append(b)});
+sombre.addEventListener('change',()=>colorer(theme));
+colorer(theme);
+// Bouton d'installation
+let invite=null;
+const installee=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+if(!installee)$('installer').hidden=false;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();invite=e;if(!installee&&!ferme)$('installer').hidden=false});
+addEventListener('appinstalled',()=>{$('installer').hidden=true;dire2('Application installée. Merci !')});
+$('btn-install').onclick=async()=>{
+  if(invite){invite.prompt();const {outcome}=await invite.userChoice;invite=null;if(outcome==='accepted')$('installer').hidden=true;return}
+  const ua=navigator.userAgent;
+  $('aide-install').textContent=/FBAN|FBAV|Instagram|; wv\)/.test(ua)?'Ouvrez d’abord ce lien dans Chrome ou Safari.'
+    :/iPhone|iPad/.test(ua)?'Touchez Partager, puis « Sur l’écran d’accueil ».'
+    :'Menu ⋮ du navigateur, puis « Ajouter à l’écran d’accueil ».';
+};
+let ferme=false;try{ferme=!!sessionStorage.getItem('eda-ferme')}catch(e){}
+if(ferme)$('installer').hidden=true;
+$('fermer-install').onclick=()=>{ferme=true;$('installer').hidden=true;try{sessionStorage.setItem('eda-ferme','1')}catch(e){}};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
